@@ -79,6 +79,7 @@ $ make
 ## Disk Image
 This image has a VM image and QEMU to launch a KVM guest hypervisor.
 Inside the VM image, there is another VM image for a nested VM.
+
 http://jintack.cs.columbia.edu/L0.img
 
 # Tips
