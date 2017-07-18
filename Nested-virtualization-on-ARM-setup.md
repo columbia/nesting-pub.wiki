@@ -68,7 +68,7 @@ I cloned this repository
 git://git.kernel.org/pub/scm/linux/kernel/git/mark/boot-wrapper-aarch64.git
 ```
 
-This is the command line I use to get linux-system.axf binary.
+This is the command line get linux-system.axf binary.
 
 ```
 $ ./configure --host=aarch64-linux-gnu --with-kernel-dir=$SRC_PATH --with-dtb=fvp-base-gicv2-psci.dtb \
