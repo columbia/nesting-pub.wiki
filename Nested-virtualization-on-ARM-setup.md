@@ -24,7 +24,9 @@ Code is available here.
 git@github.com:columbia/qemu-pub.git nested-v2.3.0-model
 
 Pass the nested virtualization option like this.
+```
 qemu-system-aarch64 -cpu host,nested=true ...
+```
 
 # Model setup
 
