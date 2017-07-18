@@ -30,13 +30,50 @@ qemu-system-aarch64 -cpu host,nested=true ...
 
 # Model setup
 
-
 ## Model command line
 
-## Model setup
+This is the command line to run the FastModel.
 ```
-./configure --host=aarch64-linux-gnu --with-kernel-dir=$SRC_PATH --with-dtb=fvp-base-gicv2-psci.dtb \
+FVP_Base_AEMv8A-AEMv8A -a "cluster0.*=linux-system.axf" -f config.txt
+```
+
+```
+$ cat config.txt
+cache_state_modelled=0
+bp.virtioblockdevice.image_path="L0.img"
+bp.pl011_uart0.untimed_fifos=1
+bp.secure_memory=0
+bp.dram_size=0x8
+pctl.startup=0.0.0.0,0.0.0.1
+cluster0.NUM_CORES=4
+bp.refcounter.non_arch_start_at_default=1
+gic_distributor.wakeup-on-reset=1
+gicv3.gicv2-only=1
+gic_distributor.GICD-alias=0x2F000000
+#bp.hostbridge.interfaceName=ARMfmuser
+bp.hostbridge.userNetworking=true
+bp.hostbridge.userNetPorts="8022=22"
+bp.smsc_91c111.enabled=true
+bp.terminal_0.start_port=6000
+bp.terminal_1.start_port=6001
+bp.terminal_2.start_port=6002
+bp.terminal_3.start_port=6003
+cluster0.has_arm_v8-1=true
+cluster0.has_arm_v8-3=true
+```
+
+## Boot wrapper 
+I cloned this repository
+```
+git://git.kernel.org/pub/scm/linux/kernel/git/mark/boot-wrapper-aarch64.git
+```
+
+This is the command line I use to get linux-system.axf binary.
+
+```
+$ ./configure --host=aarch64-linux-gnu --with-kernel-dir=$SRC_PATH --with-dtb=fvp-base-gicv2-psci.dtb \
 --enable-psci --with-cmdline="console=ttyAMA0 earlycon=pl011,0x1c090000 root=/dev/vda rw rootfstype=ext4 norandmaps kvm-arm.nested=1"
+$ make
 ```
 
 # Tips
