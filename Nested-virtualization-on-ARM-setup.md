@@ -81,7 +81,7 @@ http://jintack.cs.columbia.edu/fvp-base-gicv2-psci.dtb
 
 
 ## Disk Image
-This image has a VM image and QEMU to launch a KVM guest hypervisor.
+This image has a VM image and QEMU binary to launch a KVM guest hypervisor.
 Inside the VM image, there is another VM image for a nested VM.
 
 http://jintack.cs.columbia.edu/L0.img
@@ -94,6 +94,8 @@ Run $ ./run.sh in the root home directory.
 It's useful to have multiple consoles to L0. I usually have three consoles: one for the host hypervisor, another one for the guest hypervisor, and the last one for the nested VM.
 
 Copy /etc/init/ttyAMA0.conf to /etc/init/ttyAMA1.conf and edit it to change 'ttyAMA0' to 'ttyAMA1' everywhere. Do the same for ttyAMA2.conf.
+
+This is already done in L0.img image file above.
 
 Then connect to the console using telnet.
 ```
@@ -108,6 +110,8 @@ add these three lines to the qemu command line.
 -device virtio-serial-device \
 -device virtconsole,chardev=mychardev0
 
+This is already done in L0.img image file above.
+
 Then from the host hypervisor, run this command to get the console to the guest hypervisor.
 ```
 $ telnet localhost 6666
@@ -115,9 +119,10 @@ $ telnet localhost 6666
 
 ## Scripts to run a VM and a nested VM
 
-I wrote simple scripts to run a VM and a nested VM automatically. It will run hackbench once the nested VM boots successfully. I used telegram messenger to notify me the progress. Take a look at common.py. 
+Running nested virtualization on the FastModel is pretty slow, so I wrote simple scripts to automate tests. The scripts will launch a VM and a nested VM, then run hackbench in the nested VM. I used the telegram messenger to notify me the progress. Take a look at common.py for it.
 
 Download these files.
+
 http://jintack.cs.columbia.edu/common.py
 
 http://jintack.cs.columbia.edu/ex1.py
@@ -125,7 +130,17 @@ http://jintack.cs.columbia.edu/ex1.py
 http://jintack.cs.columbia.edu/ex2.py
 
 ```
-$ python ex2.py /* Run this one first in a shell. This shell will launch the nested VM and run hackbench */
-$ python ex1.py /* Run this in another shell. This shell will launch the guest hypervisor */
+/*
+ * Run this one first in a shell.
+ * This script wait until a VM boots and then 
+ * launch the nested VM and run hackbench.
+ */
+$ python ex2.py 
+
+/* 
+ * Run this in another shell.
+ * This shell will launch the VM.
+ */
+$ python ex1.py
 ```
 
