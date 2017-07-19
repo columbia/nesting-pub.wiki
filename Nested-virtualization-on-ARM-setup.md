@@ -75,12 +75,18 @@ $ ./configure --host=aarch64-linux-gnu --with-kernel-dir=$SRC_PATH --with-dtb=fv
 --enable-psci --with-cmdline="console=ttyAMA0 earlycon=pl011,0x1c090000 root=/dev/vda rw rootfstype=ext4 norandmaps kvm-arm.nested=1"
 $ make
 ```
+You can find fvp-base-gicv2-psci.dtb from here.
+```
+https://github.com/ARM-software/arm-trusted-firmware
+```
 
 ## Disk Image
 This image has a VM image and QEMU to launch a KVM guest hypervisor.
 Inside the VM image, there is another VM image for a nested VM.
 
 http://jintack.cs.columbia.edu/L0.img
+
+Run $ ./run.sh in the root home directory.
 
 # Tips
 
