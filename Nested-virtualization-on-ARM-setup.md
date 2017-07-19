@@ -90,7 +90,7 @@ Run $ ./run.sh in the root home directory.
 
 # Tips
 
-## Open multiple serial in the host hypervisor
+## Open multiple consoles in the host hypervisor
 It's useful to have multiple consoles to L0. I usually have three consoles: one for the host hypervisor, another one for the guest hypervisor, and the last one for the nested VM.
 
 Copy /etc/init/ttyAMA0.conf to /etc/init/ttyAMA1.conf and edit it to change 'ttyAMA0' to 'ttyAMA1' everywhere. Do the same for ttyAMA2.conf.
@@ -102,9 +102,9 @@ Then connect to the console using telnet.
 $ telnet localhost 600x
 ```
 
-## Open multiple serial in the guest hypervisor
+## Open multiple consoles in the guest hypervisor
 
-add these three lines to the qemu command line.
+Add these three lines to the qemu command line.
 
 -chardev socket,server,host=*,nowait,port=6666,telnet,id=mychardev0 \
 -device virtio-serial-device \
@@ -139,7 +139,7 @@ $ python ex2.py
 
 /* 
  * Run this in another shell.
- * This shell will launch the VM.
+ * This script will launch the VM.
  */
 $ python ex1.py
 ```
