@@ -88,7 +88,7 @@ http://jintack.cs.columbia.edu/L0.img
 
 Run $ ./run.sh in the root home directory.
 
-# Tips (from Christoffer Dall)
+# Tips
 
 ## Open multiple serial in the host hypervisor
 It's useful to have multiple consoles to L0. I usually have three consoles: one for the host hypervisor, another one for the guest hypervisor, and the last one for the nested VM.
