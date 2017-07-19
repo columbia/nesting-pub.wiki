@@ -76,9 +76,9 @@ $ ./configure --host=aarch64-linux-gnu --with-kernel-dir=$SRC_PATH --with-dtb=fv
 $ make
 ```
 You can find fvp-base-gicv2-psci.dtb from here.
-```
-https://github.com/ARM-software/arm-trusted-firmware
-```
+
+http://jintack.cs.columbia.edu/fvp-base-gicv2-psci.dtb
+
 
 ## Disk Image
 This image has a VM image and QEMU to launch a KVM guest hypervisor.
@@ -88,11 +88,44 @@ http://jintack.cs.columbia.edu/L0.img
 
 Run $ ./run.sh in the root home directory.
 
-# Tips
+# Tips (from Christoffer Dall)
 
-## Open multiple serial in L0
+## Open multiple serial in the host hypervisor
+It's useful to have multiple consoles to L0. I usually have three consoles: one for the host hypervisor, another one for the guest hypervisor, and the last one for the nested VM.
 
-## Open multiple serial in the guest
+Copy /etc/init/ttyAMA0.conf to /etc/init/ttyAMA1.conf and edit it to change 'ttyAMA0' to 'ttyAMA1' everywhere. Do the same for ttyAMA2.conf.
 
-## Scripts to run L1 and L2
+Then connect to the console using telnet.
+```
+$ telnet localhost 600x
+```
+
+## Open multiple serial in the guest hypervisor
+
+add these three lines to the qemu command line.
+
+-chardev socket,server,host=*,nowait,port=6666,telnet,id=mychardev0 \
+-device virtio-serial-device \
+-device virtconsole,chardev=mychardev0
+
+Then from the host hypervisor, run this command to get the console to the guest hypervisor.
+```
+$ telnet localhost 6666
+```
+
+## Scripts to run a VM and a nested VM
+
+I wrote simple scripts to run a VM and a nested VM automatically. It will run hackbench once the nested VM boots successfully. I used telegram messenger to notify me the progress. Take a look at common.py. 
+
+Download these files.
+http://jintack.cs.columbia.edu/common.py
+
+http://jintack.cs.columbia.edu/ex1.py
+
+http://jintack.cs.columbia.edu/ex2.py
+
+```
+$ python ex2.py /* Run this one first in a shell. This shell will launch the nested VM and run hackbench */
+$ python ex1.py /* Run this in another shell. This shell will launch the guest hypervisor */
+```
 
