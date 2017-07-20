@@ -4,7 +4,7 @@
 This is a basic defconfig I used.
 This is in misc branch.
 
-https://github.com/columbia/nesting-pub/commit/c359e97e5f37fe7e16f9329e2fe292390d89085d
+https://github.com/columbia/nesting-pub/commit/07c0b482a520868728f638b07b2663fce8921eb3
 
 I added a very low timer frequency to run things fast on the FastModel. I applied this patch to all three kernels: the host hypervisor, the guest hypervisor, and the nested OS.
 This is also in misc branch.
