@@ -1,13 +1,12 @@
 # Basic setup
 
 ## Kernel configuration
-This is a basic defconfig I used.
-This is in misc branch.
+This is a basic defconfig I used. You can cherry-pick this commit from misc branch.
 
 https://github.com/columbia/nesting-pub/commit/07c0b482a520868728f638b07b2663fce8921eb3
 
 I added a very low timer frequency to run things fast on the FastModel. I applied this patch to all three kernels: the host hypervisor, the guest hypervisor, and the nested OS.
-This is also in misc branch.
+You can cherry-pick this commit from misc branch.
 
 https://github.com/columbia/nesting-pub/commit/55aa1bccbec433bd5f8a4d511739f16f30c8f94d
 
