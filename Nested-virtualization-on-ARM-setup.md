@@ -1,3 +1,5 @@
+**Files linked to jintack.cs.columbia.edu are not available on Jul 24 and Jul 25 for the maintenance.**
+
 # Basic setup
 
 ## Kernel configuration
