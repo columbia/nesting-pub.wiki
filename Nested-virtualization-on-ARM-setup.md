@@ -1,10 +1,8 @@
-**Files linked to jintack.cs.columbia.edu are not available on Jul 24 and Jul 25 for the maintenance.**
-
 # Basic setup
 
 ## Kernel configuration
 This is a basic defconfig I used. You can cherry-pick this commit from misc branch.
-
+ 
 https://github.com/columbia/nesting-pub/commit/07c0b482a520868728f638b07b2663fce8921eb3
 
 I added a very low timer frequency to run things fast on the FastModel. I applied this patch to all three kernels: the host hypervisor, the guest hypervisor, and the nested OS.
@@ -78,14 +76,14 @@ $ make
 ```
 You can find fvp-base-gicv2-psci.dtb from here.
 
-http://jintack.cs.columbia.edu/fvp-base-gicv2-psci.dtb
+http://www.cs.columbia.edu/~jintack/fvp-base-gicv2-psci.dtb
 
 
 ## Disk Image
 This image has a VM image and QEMU binary to launch a KVM guest hypervisor.
 Inside the VM image, there is another VM image for a nested VM.
 
-http://jintack.cs.columbia.edu/L0.img
+http://www.cs.columbia.edu/~jintack/L0.img
 
 Run $ ./run.sh in the root home directory.
 
@@ -124,11 +122,11 @@ Running nested virtualization on the FastModel is pretty slow, so I wrote simple
 
 Download these files.
 
-http://jintack.cs.columbia.edu/common.py
+http://www.cs.columbia.edu/~jintack/common.py
 
-http://jintack.cs.columbia.edu/ex1.py
+http://www.cs.columbia.edu/~jintack/ex1.py
 
-http://jintack.cs.columbia.edu/ex2.py
+http://www.cs.columbia.edu/~jintack/ex2.py
 
 ```
 /*
